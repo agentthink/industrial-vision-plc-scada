@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);DEMO_HIGHEND;MODULE3_HIGHEND</DefineConstants>
+    <Module3Version>HighEnd</Module3Version>
+  </PropertyGroup>
+</Project>

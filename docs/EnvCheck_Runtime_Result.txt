@@ -1,0 +1,16 @@
+﻿
+Check                  Status Detail                                                                                   
+-----                  ------ ------                                                                                   
+管理员权限                  FAIL   请右键以管理员身份运行                                                                              
+Windows版本              PASS   Microsoft Windows 10 专业版 10.0.19045 64 位                                                 
+内存>=16GB               WARN   15.87 GB                                                                                 
+D盘剩余>=20GB             PASS   307.09 GB                                                                                
+.NET 8 SDK x64         PASS   8.0.422 [C:\Program Files\dotnet\sdk]                                                    
+.NET Desktop Runtime 8 PASS   Microsoft.WindowsDesktop.App 8.0.28 [C:\Program Files\dotnet\shared\Microsoft.WindowsD...
+Git for Windows        PASS   git version 2.54.0.windows.1                                                             
+NuGet环境                PASS   D:\DevTools\NuGet\nuget.exe                                                              
+Trae CN CLI            PASS   1.107.1; 86028a8cd52d10a7e5964875157e67ad1509289c; x64                                   
+本地TCP 502端口            PASS   空闲，可用于Modbus TCP仿真                                                                       
+
+
+

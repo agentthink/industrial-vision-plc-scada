@@ -1,0 +1,14 @@
+Time	Item	Status	Detail
+周六 2026/06/27 18:42:18.68	Directory standard	START	Creating standard directories
+周六 2026/06/27 18:42:18.68	Directory standard	FIXED	Project, Tools, docs, SimResource, D:\DevTools, D:\DevSim and NuGet folders verified
+周六 2026/06/27 18:42:18.77	Admin privilege	WARN	Not administrator. User PATH only; Machine PATH and protected port cleanup require admin
+周六 2026/06/27 18:42:18.85	PATH	SKIP	C:\Program Files\dotnet already exists in current PATH
+周六 2026/06/27 18:42:18.92	PATH	SKIP	C:\Program Files\Git\cmd already exists in current PATH
+周六 2026/06/27 18:42:18.99	PATH	SKIP	D:\DevTools\NuGet already exists in current PATH
+周六 2026/06/27 18:42:19.07	PATH	SKIP	C:\Users\Administrator\AppData\Local\Programs\Trae CN already exists in current PATH
+周六 2026/06/27 18:42:19.16	PATH	SKIP	C:\Users\Administrator\AppData\Local\Programs\Trae CN\bin already exists in current PATH
+周六 2026/06/27 18:42:19.16	NuGet CLI	PASS	D:\DevTools\NuGet\nuget.exe exists
+周六 2026/06/27 18:42:19.58	NuGet source	PASS	nuget.org source exists
+周六 2026/06/27 18:42:19.69	TCP 502	PASS	Port 502 is free
+周六 2026/06/27 18:42:29.35	.NET desktop components	PASS	WinForms and WPF template build passed
+周六 2026/06/27 18:42:32.71	After-fix environment check	DONE	Wrote D:\work\VisionPLC Fusion\Code\docs\EnvCheck_AfterFix_Result.txt

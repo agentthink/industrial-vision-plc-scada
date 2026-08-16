@@ -1,0 +1,9 @@
+
+Item                   Status Detail                                                                                   
+----                   ------ ------                                                                                   
+.NET 8 SDK             PASS   8.0.422 [C:\Program Files\dotnet\sdk]                                                    
+WindowsDesktop Runtime PASS   Microsoft.WindowsDesktop.App 8.0.28 [C:\Program Files\dotnet\shared\Microsoft.WindowsD...
+Windows Forms妯℃澘鏋勫缓    PASS   C:\Users\ADMINI~1\AppData\Local\Temp\VisionPLC_DotNetDesktopCheck\WinFormsCheck          
+WPF妯℃澘鏋勫缓              PASS   C:\Users\ADMINI~1\AppData\Local\Temp\VisionPLC_DotNetDesktopCheck\WpfCheck               
+
+

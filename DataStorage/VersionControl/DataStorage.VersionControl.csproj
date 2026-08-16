@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\DBCore\DataStorage.DBCore.csproj" />
+    <ProjectReference Include="..\ReportEngine\DataStorage.ReportEngine.csproj" />
+    <ProjectReference Include="..\MesClient\DataStorage.MesClient.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

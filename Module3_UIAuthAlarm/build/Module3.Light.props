@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);DEMO_LIGHT;MODULE3_LIGHT</DefineConstants>
+    <Module3Version>Light</Module3Version>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,77 @@
+# Build output
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+Debug/
+Release/
+x64/
+x86/
+TestResults/
+
+# .NET generated files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg
+project.assets.json
+project.nuget.cache
+
+# Logs and runtime files
+*.log
+Log/
+Logs/
+Runtime/
+Temp/
+tmp/
+*.tmp
+
+# Runtime databases and local data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.bak
+*.mdf
+*.ldf
+
+# Local private configuration
+appsettings.Development.json
+appsettings.Local.json
+*.local.json
+*.local.config
+*.secret.json
+secrets.json
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Large offline packages and archives
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+# Publish/cache directories
+publish/
+artifacts/
+packages/
+.nuget/
+Output/
+ReleaseOffPackage/
+*.exe
+*.dll
+*.pdb
+*.deps.json
+*.runtimeconfig.json
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

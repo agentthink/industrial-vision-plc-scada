@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\VisionPLC.DemoStandard.Core\VisionPLC.DemoStandard.Core.csproj" />
+    <ProjectReference Include="..\..\..\..\..\ToolsCommon\ToolsCommon.Core\ToolsCommon.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DefineConstants>$(DefineConstants);DEMO_STANDARD</DefineConstants>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,11 @@
+{
+  "ProcessName": "VisionPLC.DemoStandard.WinForms",
+  "ExecutablePath": "D:\\work\\VisionPLC Fusion\\Code\\Output\\Demo_Standard\\VisionPLC.DemoStandard.WinForms.exe",
+  "Arguments": "Mode=Simulation Env=Standard",
+  "WorkingDirectory": "D:\\work\\VisionPLC Fusion\\Code\\Output\\Demo_Standard",
+  "HeartbeatFile": "D:\\work\\VisionPLC Fusion\\Code\\ToolsCommon\\Runtime\\heartbeat.txt",
+  "CacheLockFile": "D:\\work\\VisionPLC Fusion\\Code\\ToolsCommon\\Runtime\\cache.lock.json",
+  "CheckIntervalSeconds": 3,
+  "HeartbeatTimeoutSeconds": 15,
+  "LogRoot": "D:\\work\\VisionPLC Fusion\\Code\\ToolsCommon\\Log"
+}

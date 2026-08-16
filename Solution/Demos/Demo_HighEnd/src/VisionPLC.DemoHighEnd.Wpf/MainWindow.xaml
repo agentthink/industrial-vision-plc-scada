@@ -1,0 +1,188 @@
+<Window x:Class="VisionPLC.DemoHighEnd.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="视觉PLC融合系统高端版"
+        Height="900"
+        Width="1600"
+        MinHeight="820"
+        MinWidth="1366"
+        WindowStartupLocation="CenterScreen"
+        Background="#07111F">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#E8F1FF" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="Background" Value="#1167B1" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style TargetType="GroupBox">
+            <Setter Property="Foreground" Value="#9FD3FF" />
+            <Setter Property="Margin" Value="8" />
+            <Setter Property="Padding" Value="8" />
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="True" />
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="Margin" Value="8" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="88" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="36" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#0D1B2E" CornerRadius="12" Padding="18">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="520" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="视觉PLC融合系统高端版" FontSize="28" FontWeight="Bold" />
+                    <TextBlock Text="4K 大屏可视化 / 多设备集中监控 / 三维视觉预留 / 物联网网关" Margin="0,8,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Text="账号：" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <ComboBox Width="130" ItemsSource="{Binding AccountOptions}" SelectedItem="{Binding SelectedAccount}" />
+                    <Button Content="登录" Command="{Binding LoginCommand}" />
+                    <TextBlock Text="{Binding CurrentUserText}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                    <Button Content="关闭窗口" Width="96" Margin="16,4,0,4" Background="#B12D2D" Click="CloseButton_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="0,14,0,8">
+            <TabItem Header="4K大屏可视化">
+                <Grid Background="#081827">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="170" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <ItemsControl ItemsSource="{Binding DashboardMetrics}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="4" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#102B46" CornerRadius="14" Margin="10" Padding="20">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" FontSize="18" />
+                                        <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                                            <TextBlock Text="{Binding Value}" FontSize="36" FontWeight="Bold" Foreground="#52E0FF" />
+                                            <TextBlock Text="{Binding Unit}" FontSize="18" Margin="8,15,0,0" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <GroupBox Header="多相机同步可视化">
+                            <ItemsControl ItemsSource="{Binding CameraTiles}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="2" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#0E2238" BorderBrush="#2D8ACF" BorderThickness="1" CornerRadius="10" Margin="8" Padding="14">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Bold" />
+                                                <TextBlock Text="{Binding Position}" Margin="0,8,0,0" />
+                                                <TextBlock Text="{Binding Algorithm}" Margin="0,8,0,0" />
+                                                <TextBlock Text="{Binding Status}" Foreground="#7CFFB2" FontSize="20" FontWeight="Bold" Margin="0,16,0,0" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </GroupBox>
+                        <GroupBox Grid.Column="1" Header="产线 3D 模拟预留视图">
+                            <ListBox ItemsSource="{Binding ThreeDSceneItems}" Background="#0E2238" Foreground="#E8F1FF" />
+                        </GroupBox>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="多设备集中监控">
+                <Grid Background="#081827">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="48" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="刷新大屏数据" Command="{Binding RefreshDashboardCommand}" />
+                        <Button Content="机器人握手" Command="{Binding RobotHandshakeCommand}" />
+                        <Button Content="启动虚拟 PLC + 虚拟相机仿真" Command="{Binding StartSimulationCommand}" />
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding DeviceStatuses}" />
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="IoT与Web报表">
+                <Grid Background="#081827">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <GroupBox Header="OPC UA / MQTT 物联网">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Top" Content="连接 IoT 网关预留接口" Command="{Binding ConnectIotCommand}" />
+                            <ListBox ItemsSource="{Binding IoTItems}" Background="#0E2238" Foreground="#E8F1FF" />
+                            <TextBlock DockPanel.Dock="Top" Text="OPC UA / MQTT reserved configuration" Margin="0,8,0,4" />
+                            <ListBox ItemsSource="{Binding IoTConfigItems}" Background="#0E2238" Foreground="#E8F1FF" />
+                        </DockPanel>
+                    </GroupBox>
+                    <GroupBox Grid.Column="1" Header="远程报表访问入口">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Top" Content="生成 Web 报表看板入口" Command="{Binding OpenWebDashboardCommand}" />
+                            <TextBox DockPanel.Dock="Top" Text="{Binding WebDashboardUrl, Mode=OneWay}" Margin="8" IsReadOnly="True" />
+                            <ListBox ItemsSource="{Binding ReportItems}" Background="#0E2238" Foreground="#E8F1FF" />
+                        </DockPanel>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="报警与故障仿真">
+                <Grid Background="#081827">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <GroupBox Header="报警中心">
+                        <ListBox ItemsSource="{Binding AlarmItems}" Background="#0E2238" Foreground="#E8F1FF" />
+                    </GroupBox>
+                    <GroupBox Grid.Column="1" Header="高端故障仿真">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                                <Button Content="启动 3D 故障" Command="{Binding StartFaultCommand}" />
+                                <Button Content="停止 3D 故障" Command="{Binding StopFaultCommand}" />
+                            </StackPanel>
+                            <ListBox ItemsSource="{Binding ThreeDSceneItems}" Background="#0E2238" Foreground="#E8F1FF" />
+                        </DockPanel>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <Border Grid.Row="2" Background="#0D1B2E" CornerRadius="8" Padding="10,6">
+            <TextBlock Text="{Binding SystemStatus}" />
+        </Border>
+    </Grid>
+</Window>

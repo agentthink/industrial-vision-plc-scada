@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModbusSlaveConfig protocol="ModbusTcp" host="127.0.0.1" port="502" stationNumber="1">
+  <Description>VisionPLC Fusion standard simulation point table for Modbus Slave.</Description>
+  <PointList>
+    <Point name="IncomingTrigger" displayName="来料触发" address="100" dataType="Coil" direction="Input" defaultValue="0" description="PLC置位后触发虚拟相机拍照检测" />
+    <Point name="ResultOK" displayName="OK结果位" address="101" dataType="Coil" direction="Output" defaultValue="0" description="视觉检测合格后回写" />
+    <Point name="DefectCode" displayName="NG缺陷码" address="102" dataType="HoldingRegister" direction="Output" defaultValue="0" description="视觉检测NG缺陷编码" />
+    <Point name="SystemFaultCode" displayName="系统故障码" address="103" dataType="HoldingRegister" direction="Output" defaultValue="0" description="视觉/通信异常故障码" />
+    <Point name="EmergencyStop" displayName="急停信号" address="200" dataType="Coil" direction="Input" defaultValue="0" description="PLC急停置位后联动视觉停机" />
+  </PointList>
+  <AcceptanceFlow>
+    <Step order="1">Write IncomingTrigger(100)=1 to simulate material arrival.</Step>
+    <Step order="2">VisionEngine captures one frame from SimResource.</Step>
+    <Step order="3">AI inference writes ResultOK(101) or DefectCode(102).</Step>
+    <Step order="4">Write EmergencyStop(200)=1 to validate interlock stop.</Step>
+  </AcceptanceFlow>
+</ModbusSlaveConfig>

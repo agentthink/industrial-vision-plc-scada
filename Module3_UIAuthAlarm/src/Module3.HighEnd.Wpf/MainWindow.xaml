@@ -1,0 +1,105 @@
+<Window x:Class="Module3.HighEnd.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Module3.HighEnd.Wpf"
+        Title="Module3_UIAuthAlarm HighEnd 4K Dashboard"
+        Width="1920"
+        Height="1080"
+        MinWidth="1280"
+        MinHeight="720"
+        Background="#07111E"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <local:ScaleValueConverter x:Key="ScaleConverter" />
+        <Style x:Key="MetricText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#E8F1FF" />
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+    <Grid Margin="18">
+        <Grid.LayoutTransform>
+            <ScaleTransform ScaleX="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=ActualWidth, Converter={StaticResource ScaleConverter}, ConverterParameter=1920}"
+                            ScaleY="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=ActualHeight, Converter={StaticResource ScaleConverter}, ConverterParameter=1080}" />
+        </Grid.LayoutTransform>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="96" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="190" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.35*" />
+            <ColumnDefinition Width="0.9*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Row="0" Grid.ColumnSpan="2" Background="#9A130F" CornerRadius="8" Padding="18">
+            <DockPanel>
+                <TextBlock Text="全屏全局报警置顶区域" Foreground="White" FontSize="28" FontWeight="Bold" DockPanel.Dock="Left" />
+                <TextBlock Text="{Binding TopAlarm}" Foreground="#FFE7D1" FontSize="24" FontWeight="Bold" HorizontalAlignment="Right" />
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="1" Grid.Column="0" Margin="0,16,12,12" Background="#0C2136" BorderBrush="#1E88E5" BorderThickness="1" CornerRadius="10" Padding="18">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="48" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="产线分区监控视图" Foreground="#E8F1FF" FontSize="26" FontWeight="Bold" />
+                <UniformGrid Grid.Row="1" Columns="2" Rows="2" Margin="0,18,0,0">
+                    <Border Margin="8" Background="#091827" BorderBrush="#2DD4BF" BorderThickness="1" CornerRadius="8">
+                        <TextBlock Text="ST01 上料检测&#10;RUNNING" Foreground="#2DD4BF" FontSize="30" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Margin="8" Background="#091827" BorderBrush="#FACC15" BorderThickness="1" CornerRadius="8">
+                        <TextBlock Text="ST02 尺寸复检&#10;WARNING" Foreground="#FACC15" FontSize="30" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Margin="8" Background="#091827" BorderBrush="#38BDF8" BorderThickness="1" CornerRadius="8">
+                        <TextBlock Text="ST03 出料复判&#10;READY" Foreground="#38BDF8" FontSize="30" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Margin="8" Background="#091827" BorderBrush="#EF4444" BorderThickness="1" CornerRadius="8">
+                        <TextBlock Text="ALARM PUSH&#10;/api/module3/alarms" Foreground="#EF4444" FontSize="28" FontWeight="Bold" TextAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </UniformGrid>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Grid.Column="1" Margin="12,16,0,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="280" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border Background="#0C2136" BorderBrush="#334155" BorderThickness="1" CornerRadius="10" Padding="18">
+                <UniformGrid Columns="2" Rows="2">
+                    <TextBlock Text="{Binding TotalText}" Style="{StaticResource MetricText}" />
+                    <TextBlock Text="{Binding OkText}" Style="{StaticResource MetricText}" />
+                    <TextBlock Text="{Binding NgText}" Style="{StaticResource MetricText}" />
+                    <TextBlock Text="{Binding YieldText}" Style="{StaticResource MetricText}" />
+                </UniformGrid>
+            </Border>
+            <Border Grid.Row="1" Margin="0,16,0,0" Background="#0C2136" BorderBrush="#334155" BorderThickness="1" CornerRadius="10" Padding="18">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="44" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="44" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="产量良率趋势图表" Foreground="#E8F1FF" FontSize="24" FontWeight="Bold" />
+                    <Canvas Grid.Row="1" Background="#06111D">
+                        <Polyline Stroke="#2DD4BF" StrokeThickness="4" Points="20,240 120,210 220,180 320,170 420,120 520,105 620,70" />
+                        <Polyline Stroke="#FACC15" StrokeThickness="3" Points="20,250 120,230 220,215 320,210 420,200 520,195 620,188" />
+                    </Canvas>
+                    <Button Grid.Row="2" Content="远程报表入口 /reports/module3" HorizontalAlignment="Right" Width="260" Margin="0,8,0,0" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Grid.ColumnSpan="2" Background="#081827" BorderBrush="#1E88E5" BorderThickness="1" CornerRadius="10" Padding="14">
+            <DockPanel>
+                <TextBlock Text="远程网页报警查看接口预留：http://127.0.0.1:5088/api/module3/alarms" Foreground="#8FD3FF" FontSize="20" DockPanel.Dock="Top" />
+                <ListBox ItemsSource="{Binding AlarmMessages}" Background="#091827" Foreground="#FFE7D1" FontSize="18" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);DEMO_STANDARD;MODULE3_STANDARD</DefineConstants>
+    <Module3Version>Standard</Module3Version>
+  </PropertyGroup>
+</Project>
